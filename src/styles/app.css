@@ -1,0 +1,9 @@
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/montserrat";
+
+@import "tailwindcss";
+
+@import "./theme.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./keyframes.css";

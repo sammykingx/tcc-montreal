@@ -1,0 +1,157 @@
+/* /src/styles/theme.css */
+@import "tailwindcss";
+
+@theme {
+  /* ==========================================================================
+     1. COLORS
+     ========================================================================== */
+  /* Surface & Neutrals */
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #F7F5F0;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F7F5F0;
+  --color-surface-container: #EEEAE1;
+  --color-surface-container-high: #E2DFE8;
+  --color-surface-container-highest: #CBC7D6;
+  --color-on-surface: #1C1A2B;
+  --color-on-surface-variant: #5B586B;
+  --color-outline: #817D92;
+  --color-outline-variant: #E2DFE8;
+  --color-surface-tint: #28166D;
+
+  /* Background */
+  --color-background: #FFFFFF;
+  --color-on-background: #1C1A2B;
+
+  /* Primary (Logo Navy) */
+  --color-primary: #28166D;
+  --color-primary-hover: #1B0F4D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #ECEAF7;
+  --color-on-primary-container: #1B0F4D;
+
+  /* Accent (Maple Leaf Red) */
+  --color-accent: #D90B0B;
+
+  /* Secondary (Logo Green) */
+  --color-secondary: #145F32;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #DDEDE2;
+  --color-on-secondary-container: #0C3A1F;
+
+  /* Tertiary */
+  --color-tertiary: #4A3A8C;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #ECEAF7;
+  --color-on-tertiary-container: #1B0F4D;
+
+  /* Semantic States */
+  --color-error: #9B1C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #F8DED9;
+  --color-on-error-container: #681B14;
+
+  --color-success: #356B49;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D7EADB;
+  --color-on-success-container: #173B25;
+
+  --color-warning: #8C571A;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #F3E3C8;
+  --color-on-warning-container: #52320E;
+
+  --color-info: #385C73;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #DCE8EF;
+  --color-on-info-container: #1C3B50;
+
+  /* Brand Aliases */
+  --color-brand-primary: #28166D;
+  --color-brand-primary-hover: #1B0F4D;
+  --color-brand-accent: #D90B0B;
+  --color-brand-dark: #170D42;
+  --color-brand-light: #F7F5F0;
+  --color-brand-cream: #F7F5F0;
+
+  /* ==========================================================================
+     2. TYPOGRAPHY
+     ========================================================================== */
+  --font-sans: "Instrument Sans Variable", sans-serif;
+  --font-heading: "Montserrat Variable", sans-serif;
+
+  /* Fluid & Scale Type Sizes (with built-in line-height & letter-spacing) */
+  --text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-headline: clamp(2rem, 4vw, 3.5rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.03em;
+
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+
+  --text-label: 0.875rem; /* 14px */
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0em;
+
+  /* ==========================================================================
+     3. BORDER RADIUS (Shapes)
+     ========================================================================== */
+  --radius-sm: 0.5rem;
+  --radius-DEFAULT: 1rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ==========================================================================
+     4. SPACING & LAYOUT
+     ========================================================================== */
+  --spacing-base: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-container-px: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section-py: clamp(4.5rem, 9vw, 10rem);
+
+  --container-site: 1440px;
+
+  /* ==========================================================================
+     5. ELEVATION & SHADOWS
+     ========================================================================== */
+  --shadow-soft: 0 8px 30px rgb(23 13 66 / 0.08);
+  --shadow-strong: none;
+
+  /* ==========================================================================
+     6. MOTION & ANIMATIONS
+     ========================================================================== */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-scroll: scroll 30s linear infinite;
+}
+
+/* ============================================================================
+   7. UI SEMANTIC VARIABLES & BASE DEFAULTS
+   ============================================================================ */
+:root {
+  --text-on-light: #1C1A2B;
+  --text-on-light-subtle: #5B586B;
+  --type-lead-tracking: -0.015em;
+  --type-lead-leading: 1.45;
+  --type-body-leading: 1.6;
+  --type-heading-tracking: -0.03em;
+  --button-radius: 1rem;
+  --bg-base: var(--color-brand-light);
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-accent: var(--color-brand-primary);
+}
