@@ -1,15 +1,41 @@
 ---
 /**
- * BaseLayout: project-agnostic document shell. Don't edit per site.
- * Order: Header, Main (flex-1, pins footer), Footer, floating actions if required.
- * Header owns its own positioning (sticky, static or overlay).
- * Header, sections and Footer paint full-bleed and wrap content in `container-page`.
+ * ============================================================================
+ * BaseLayout (src/layouts/BaseLayout.astro)
+ * ============================================================================
+ * Purpose:
+ *   Project-agnostic HTML document shell that loads global styles (`@styles/app.css`),
+ *   wires `SITE` and `COMPANY_PROFILE` defaults, renders SEO/Open Graph/JSON-LD
+ *   tags, and structures the primary document landmarks.
+ *
+ * Template Contract:
+ *   - Treat this layout as immutable across projects; customize visual tokens in
+ *     `theme.css` and site/company values in `@constants` (`SiteConfig` / `CompanyConfig`).
+ *   - Pass per-page overrides via `PageMeta` props or `<slot name="head" />`
+ *     rather than editing layout markup per project.
+ *
+ * Layout & Component Boundaries:
+ *   - Landmark order: `<Header />`, `<main id="main" class="flex-1">` (with `<slot />`),
+ *     and `<Footer />` inside a `min-h-dvh flex flex-col` body so the footer stays
+ *     pinned to the bottom on short pages without locking document scroll.
+ *   - `<Header />` owns its positioning (`sticky`, `static`, or overlay).
+ *   - `<Header />`, page sections, and `<Footer />` paint full-bleed backgrounds at
+ *     the outer level and constrain inner content with `container-page`.
+ *
+ * @example
+ * ```astro
+ * <BaseLayout * canonicalUrl="/about" description="Learn about our mission and team." title="About Us">
+ *   <section class="section-y">
+ *     <div class="container-page">Page content here</div>
+ *   </section>
+ * </BaseLayout>
+ * ```
  */
 import "@styles/app.css";
 import { SITE, COMPANY_PROFILE } from "@constants";
 import Header from "@global/Header.astro";
 import Footer from "@global/Footer.astro";
-import type { PageMeta } from "@/types";
+import type { PageMeta } from "@types";
 
 type Props = PageMeta;
 
