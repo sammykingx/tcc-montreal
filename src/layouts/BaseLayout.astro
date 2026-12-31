@@ -1,0 +1,80 @@
+---
+/**
+ * BaseLayout: project-agnostic document shell. Don't edit per site.
+ * Order: Header, Main (flex-1, pins footer), Footer, floating actions if required.
+ * Header owns its own positioning (sticky, static or overlay).
+ * Header, sections and Footer paint full-bleed and wrap content in `container-page`.
+ */
+import "@styles/app.css";
+import { SITE, COMPANY_PROFILE } from "@constants";
+import Header from "@global/Header.astro";
+import Footer from "@global/Footer.astro";
+import type { PageMeta } from "@/types";
+
+type Props = PageMeta;
+
+const {
+  title,
+  description = SITE.description,
+  image = COMPANY_PROFILE.branding.logoImage,
+  imageAlt = SITE.name,
+  type = "website",
+  canonicalUrl = Astro.url.pathname,
+  alternates = [],
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const canonical = new URL(canonicalUrl, Astro.site);
+const ogImage = new URL(image.src, Astro.site);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
+    ))}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href={COMPANY_PROFILE.branding.favicon?.src ?? "/default.svg"} />
+    <link rel="apple-touch-icon" href={SITE.appleTouchIcon?.src} />
+
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+      />
+    )}
+    <slot name="head" />
+  </head>
+
+  <body class="flex min-h-dvh flex-col">
+    <Header />
+
+    <main id="main" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,22 +1,94 @@
+/* ==========================================================================
+   BASE STYLES (base.css)
+   --------------------------------------------------------------------------
+   Purpose:
+     Applies foundational element rules inside Tailwind v4's `@layer base`
+     using design tokens from `theme.css`.
+
+   Template Contract:
+     - Keep structure, token references (`var(--...)`), scroll/viewport rules,
+       accessibility focus styles, and `prefers-reduced-motion` guardrails
+       consistent across projects.
+     - Update only project-specific adjustments (for example: `color-scheme`
+       for dark-first sites, `scroll-padding-top` to match a taller/shorter
+       fixed header, or `h4` / `p` measure rules when a design requires it).
+     - Do NOT add fixed heights or `overflow: hidden` on `html` or `body` so
+       document scrolling and mobile toolbar collapsing work properly.
+   ========================================================================== */
 
 @layer base {
+  /* The document itself must scroll, or mobile toolbars won't collapse.
+     No fixed height or overflow: hidden on html or body. */
   html {
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--type-body-leading);
-    color: var(--color-on-surface);
-    background-color: var(--color-background);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-surface);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+    -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  body {
+    min-height: 100vh; /* fallback */
+    min-height: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    letter-spacing: var(--type-heading-tracking);
     text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing);
+    font-weight: var(--text-display--font-weight);
+  }
+
+  h2 {
+    font-size: var(--text-headline);
+    line-height: var(--text-headline--line-height);
+    letter-spacing: var(--text-headline--letter-spacing);
+    font-weight: var(--text-headline--font-weight);
+  }
+
+  h3 {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--text-title--letter-spacing);
+    font-weight: var(--text-title--font-weight);
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 600;
   }
 
   p {
     max-width: 70ch;
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

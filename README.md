@@ -9,9 +9,18 @@ npx astro add tailwind
 
 npm install -D @astrojs/check typescript
 ```
-2. Install fonts
+
+2. Remove Astro bot @astrobot-Houston & Install fonts
 ```sh
+git commit --amend --reset-author --no-edit
 npm install @fontsource-variable/instrument-sans @fontsource-variable/montserrat
+```
+
+## Project Setup
+
+1. Set the values for `astro.config.mjs
+```mjs
+site: 'https://example.com'
 ```
 
 ## 🧞 Commands

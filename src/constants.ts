@@ -1,10 +1,21 @@
 // site information
-import type { CompanyConfig } from "./types";
-import SiteLogo from "./assets/images/TCC-logo.jpeg";
+import type { CompanyConfig, SiteConfig } from "@types";
+import SiteLogo from "@images/TCC-logo.jpeg";
 export const SITE_NAME = "TCC Montreal";
 export const SITE_DOMAIN = "https://thecomfortercentre.org";
 export const CONTACT_EMAIL = " info@thecomfortercentre.org";
 export const BUILT_BY = "Clarové Systems";
+
+export const SITE: SiteConfig = {
+  name: "The Comforter Centre",
+  description: [
+    "Experience warm worship, uplifting Bible teaching, and joyful community",
+    "with RCCG The Comforter Centre in Montreal. There is a place for you here!",
+  ].join(" "),
+  lang: "en",
+  locale: "en_CA",
+  themeColor: "#28166d",
+};
 
 export const COMPANY_PROFILE: Readonly<CompanyConfig> = {
   name: "The Comforter Centre",

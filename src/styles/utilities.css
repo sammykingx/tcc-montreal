@@ -1,50 +1,55 @@
-@utility container-site {
+/* ==========================================================================
+   CUSTOM UTILITIES (utilities.css)
+   --------------------------------------------------------------------------
+   Purpose:
+     Defines reusable Tailwind CSS v4 `@utility` classes built on top of the
+     design tokens in `theme.css` so layout containers, section rhythm, and
+     safe-area spacing stay consistent across components and pages.
+
+   Template Contract:
+     - Keep utility class names (`container-page`, `section-y`, `pt-safe`,
+       `pb-safe`) and token references (`--container-page`, `--spacing-gutter`,
+       `--spacing-section`) consistent across projects so `@global/*`,
+       `@ui/*`, and `@sections/*` remain reusable.
+     - Tune token values in `theme.css` rather than hardcoding project-specific
+       measurements inside these utilities.
+     - Note on `env(safe-area-inset-*)`: requires `viewport-fit=cover` in
+       your `<meta name="viewport">` tag to report non-zero values on notched
+       or gesture-navigated mobile screens.
+   ========================================================================== */
+
+/* Centers content up to `--container-page`, applies fluid side gutters, and
+   prevents horizontal text/content from colliding with left/right safe-area
+   insets (such as notches or rounded screen corners). 
+*/
+@utility container-page {
   width: 100%;
-  max-width: var(--container-site);
+  max-width: var(--container-page);
   margin-inline: auto;
-  padding-inline: var(--spacing-container-px);
+  padding-left: max(var(--spacing-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--spacing-gutter), env(safe-area-inset-right, 0px));
 }
 
-@utility section-space {
-  padding-block: var(--spacing-section-py);
+/* Applies consistent top and bottom vertical spacing (`padding-block`) to
+   page sections using `--spacing-section`. Use on full-bleed or inner section
+   wrappers to keep vertical pacing uniform across pages. 
+*/
+@utility section-y {
+  padding-block: var(--spacing-section);
 }
 
-@utility type-display {
-  font-family: var(--font-heading);
-  font-size: var(--text-display);
-  font-weight: 700;
-  line-height: var(--text-display--line-height);
-  letter-spacing: var(--text-display--letter-spacing);
+/* Adds top padding equal to the device's top safe-area inset (status bar,
+   camera cutout, or notch), defaulting to `0px` when not present. Best for
+   fixed headers, full-screen menus, or top bars. 
+*/
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
-@utility type-headline {
-  font-family: var(--font-heading);
-  font-size: var(--text-headline);
-  font-weight: 600;
-  line-height: var(--text-headline--line-height);
-  letter-spacing: var(--text-headline--letter-spacing);
-}
-
-@utility type-title {
-  font-family: var(--font-heading);
-  font-size: var(--text-title);
-  font-weight: 600;
-  line-height: var(--text-title--line-height);
-  letter-spacing: var(--text-title--letter-spacing);
-}
-
-@utility type-body {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  font-weight: 400;
-  line-height: var(--text-body--line-height);
-  letter-spacing: var(--text-body--letter-spacing);
-}
-
-@utility type-label {
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: 600;
-  line-height: var(--text-label--line-height);
-  letter-spacing: var(--text-label--letter-spacing);
+/* Adds bottom padding equal to the device's bottom safe-area inset (home
+   indicator or gesture bar), defaulting to `0px` when not present. Best for
+   fixed bottom bars, sticky action strips, or slide-over menus. 
+*/
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
