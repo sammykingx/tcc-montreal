@@ -42,8 +42,8 @@ type Props = PageMeta;
 const {
   title,
   description = SITE.description,
-  image = COMPANY_PROFILE.branding.logoImage,
-  imageAlt = SITE.name,
+  ogImage = COMPANY_PROFILE.branding.logoImage,
+  ogImageAlt = SITE.name,
   type = "website",
   canonicalUrl = Astro.url.pathname,
   alternates = [],
@@ -53,7 +53,7 @@ const {
 
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonical = new URL(canonicalUrl, Astro.site);
-const ogImage = new URL(image.src, Astro.site);
+
 ---
 
 <!doctype html>
@@ -75,8 +75,8 @@ const ogImage = new URL(image.src, Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image" content={ogImage.src} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={SITE.locale} />
     <meta name="twitter:card" content="summary_large_image" />
 

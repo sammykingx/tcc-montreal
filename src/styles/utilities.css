@@ -53,3 +53,18 @@
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* Creates a concave top-right corner cutout filled with `--color-surface`
+  and sized to `--radius-xl` using a radial gradient. 
+*/
+/* Append to src/styles/utilities.css */
+@utility notch-curve {
+  width: var(--radius-xl);
+  height: var(--radius-xl);
+  pointer-events: none;
+  background: radial-gradient(
+    circle at top right, 
+    transparent var(--radius-xl), 
+    var(--color-surface) 0
+  );
+}

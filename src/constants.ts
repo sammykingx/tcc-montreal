@@ -1,6 +1,6 @@
 // site information
-import type { CompanyConfig, SiteConfig } from "@types";
-import SiteLogo from "@images/TCC-logo.jpeg";
+import type { CompanyConfig, SiteConfig, NavLink } from "@types";
+import SiteLogo from "@images/logo.jpeg";
 export const SITE_NAME = "TCC Montreal";
 export const SITE_DOMAIN = "https://thecomfortercentre.org";
 export const CONTACT_EMAIL = " info@thecomfortercentre.org";
@@ -54,3 +54,16 @@ export const COMPANY_PROFILE: Readonly<CompanyConfig> = {
     },
   ],
 };
+
+export const NAV_LINKS: readonly NavLink[] = [
+  { label: "About", href: "/about" },
+  { label: "Ministries", href: "/ministries" },
+  { label: "Visit", href: "/visit" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const MEGA_MENU = [1, 2, 3].map((n) => ({
+  name: `TODO ministry ${n}`,
+  summary: "TODO one line",
+  href: "/ministries",
+}));

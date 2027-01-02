@@ -51,8 +51,8 @@ export interface Alternate {
 export interface PageMeta {
   title?: string;
   description?: string;
-  image?: ImageMetadata;
-  imageAlt?: string;
+  ogImage?: ImageMetadata;
+  ogImageAlt?: string;
   type?: "website" | "article";
   canonicalUrl?: string;
   alternates?: readonly Alternate[]; // Alternate language/region URLs for multilingual or regional pages.

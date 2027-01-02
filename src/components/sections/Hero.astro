@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import Slider from "./Slider.astro";
+import type { HeroData } from "@/types.project";
+
+type Props = HeroData;
+const { title, description, videoSrc, poster, newcomerImage, services, ministries } = Astro.props;
+const slide = "flex w-full shrink-0 snap-start flex-col";
+---
+<section class="container-page pb-8 pt-2">
+  <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_17rem]">
+    <div class="relative flex min-h-144 flex-col justify-end lg:min-h-[max(40rem,calc(100svh-7rem))]">
+      <div x-data="heroVideo" class="absolute inset-0 overflow-hidden rounded-xl bg-surface-mid">
+        {poster
+          ? <Image src={poster} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 75vw, 100vw" loading="eager" fetchpriority="high" class="size-full object-cover" />
+          : <div class="size-full motion-safe:animate-pulse bg-surface-mid"></div>}
+        {videoSrc && (
+          <video x-ref="video" src={videoSrc} muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 size-full object-cover motion-reduce:hidden" x-show="ready" x-cloak></video>
+          <button type="button" x-show="ready" x-cloak @click="toggle" x-text="playing ? 'Pause video' : 'Play video'" class="absolute right-4 top-4 min-h-12 rounded-base bg-brand-dark/70 px-4 text-label text-on-primary motion-reduce:hidden"></button>
+        )}
+      </div>
+
+      <div class="relative w-[85%] rounded-tr-xl bg-surface pr-4 pt-6 motion-safe:animate-fade-up sm:w-136">
+        <span class="notch-curve absolute bottom-full left-0"></span>
+        <span class="notch-curve absolute bottom-0 left-full"></span>
+        <h1>{title}</h1>
+        <p class="mt-4 max-w-[36ch] text-on-surface-variant">{description}</p>
+        <a href="/visit" class="mt-6 inline-flex min-h-12 items-center rounded-base bg-primary px-6 text-label font-semibold text-on-primary hover:bg-primary-hover">Plan your visit</a>
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-[auto_1fr_1.3fr]">
+      <div class="flex aspect-square min-w-0 rounded-full bg-secondary-container p-8 text-on-secondary-container">
+        <Slider label="Service schedule" count={services.length}>
+          {services.map((s) => (
+            <div class={`${slide} items-center justify-center text-center`}>
+              <p class="text-label">{s.day}</p>
+              <p class="font-heading text-title font-bold">{s.time}</p>
+              <p class="text-label">{s.name}<br />{s.place}</p>
+            </div>
+          ))}
+        </Slider>
+      </div>
+
+      <a href="/visit" class="relative min-h-52 overflow-hidden rounded-lg bg-primary text-on-primary">
+        {newcomerImage && <Image src={newcomerImage} alt="" widths={[320, 640]} sizes="(min-width: 640px) 33vw, 100vw" class="absolute inset-0 size-full object-cover" />}
+        <span class="absolute inset-0 bg-brand-dark/50"></span>
+        <span class="relative block p-5 font-heading text-title font-semibold">New here? Start with us</span>
+        <span class="absolute bottom-0 right-0 rounded-tl-xl bg-surface pl-2 pt-2">
+          <span class="notch-curve absolute bottom-full right-0 -scale-x-100"></span>
+          <span class="notch-curve absolute bottom-0 right-full -scale-x-100"></span>
+          <span aria-hidden="true" class="grid size-12 place-items-center rounded-full bg-primary">→</span>
+        </span>
+      </a>
+
+      <div class="flex min-h-64 min-w-0 rounded-lg bg-secondary pb-3 pt-5 text-on-secondary">
+        <Slider label="Ministries" count={ministries.length}>
+          {ministries.map((m) => (
+            <a href={m.href} class={`${slide} gap-2 px-5 focus-visible:-outline-offset-4 focus-visible:outline-on-secondary`}>
+              <span class="font-heading text-title font-semibold">{m.name}</span>
+              <span>{m.summary}</span>
+            </a>
+          ))}
+        </Slider>
+      </div>
+    </div>
+  </div>
+</section>

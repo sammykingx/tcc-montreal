@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import { NAV_LINKS, MEGA_MENU, COMPANY_PROFILE } from "@constants";
+
+const { name, branding, socials } = COMPANY_PROFILE;
+const fr = Astro.url.pathname.startsWith("/fr");
+const other = fr ? Astro.url.pathname.replace(/^\/fr/, "") || "/" : `/fr${Astro.url.pathname}`;
+const pill = "inline-flex min-h-12 items-center rounded-base px-4 text-label font-semibold";
+---
+
+<header class="sticky top-0 z-40 bg-surface pt-safe">
+  <div class="container-page flex h-20 items-center justify-between gap-4">
+    <a href={fr ? "/fr/" : "/"}><Image src={branding.logoImage} alt={branding.fallbackText} height={48} loading="eager" class="h-12 w-auto" /></a>
+
+    <nav aria-label="Main" class="hidden rounded-full bg-surface-low px-2 lg:flex">
+      {NAV_LINKS.map((item) => item.href ? (
+        <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false"
+          @focusin="open = true" @focusout="if (!$el.contains($event.relatedTarget)) open = false" @keydown.escape="open = false">
+          <a href={item.href} class={pill} :aria-expanded="open">{item.label} <span aria-hidden="true" class="ml-1">▾</span></a>
+          <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="absolute left-1/2 top-full w-96 -translate-x-1/2 pt-2">
+            <ul class="rounded-lg border border-outline-variant bg-surface p-3 shadow-soft">
+              {MEGA_MENU.map((m) => (
+                <li><a href={m.href} class="flex gap-4 rounded-base p-2 hover:bg-surface-low">
+                  <span class="size-16 shrink-0 rounded-sm bg-surface-mid motion-safe:animate-pulse"></span>
+                  <span><span class="block text-label font-semibold">{m.name}</span><span class="text-label text-on-surface-variant">{m.summary}</span></span>
+                </a></li>
+              ))}
+              <li><a href={item.href} class={`${pill} mt-2 w-full justify-between bg-primary text-on-primary`}>All ministries <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </div>
+      ) : <a href={item.href} class={`${pill} hover:bg-primary-container`}>{item.label}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={other} hreflang={fr ? "en" : "fr"} class={`${pill} bg-surface-low`}>{fr ? "EN" : "FR"}</a>
+      <a href="/visit" class={`${pill} bg-primary text-on-primary hover:bg-primary-hover max-lg:hidden`}>Plan a visit</a>
+      <button type="button" popovertarget="menu" class={`${pill} bg-primary text-on-primary lg:hidden`}>Menu</button>
+    </div>
+  </div>
+
+  <div id="menu" popover data-lenis-prevent class="fixed inset-3 m-0 h-auto w-auto overflow-y-auto rounded-xl bg-brand-dark p-4 text-on-primary lg:hidden">
+    <div class="flex min-h-full flex-col gap-4">
+      <button type="button" popovertarget="menu" popovertargetaction="hide" class={`${pill} self-end border border-on-primary/20`}>Close</button>
+      <nav aria-label="Mobile">
+        <ul class="grid grid-cols-2 gap-3">
+          {NAV_LINKS.map((item) => (
+            <li><a href={item.href} class="flex aspect-square flex-col justify-between rounded-md bg-on-primary/10 p-4 font-heading text-xl font-semibold">
+              <span aria-hidden="true" class="self-end">→</span>{item.label}
+            </a></li>
+          ))}
+        </ul>
+      </nav>
+      <ul class="mt-auto flex flex-wrap justify-center gap-x-2">
+        {socials.map((s) => <li><a href={s.href} class={pill}>{s.label}</a></li>)}
+      </ul>
+      <a href="/visit" class={`${pill} justify-center bg-surface text-primary`}>Plan your visit</a>
+    </div>
+  </div>
+</header>

@@ -1,3 +1,16 @@
+/* ==========================================================================
+   KEYFRAMES (keyframes.css)
+   --------------------------------------------------------------------------
+   Purpose:
+     Defines reusable `@keyframes` animations referenced by `@theme`
+     `--animate-*` tokens in `theme.css` (such as `fade-up` and `fade-in`).
+
+   Contract:
+     - Keep keyframe names (`fade-up`, `fade-in`) aligned with `theme.css`
+       so `--animate-*` utilities resolve without missing animations.
+     - Animate only compositor-friendly properties (`opacity`, `transform`).
+   ========================================================================== */
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(1rem); }
   to { opacity: 1; transform: none; }

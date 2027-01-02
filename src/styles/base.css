@@ -18,7 +18,8 @@
 
 @layer base {
   /* The document itself must scroll, or mobile toolbars won't collapse.
-     No fixed height or overflow: hidden on html or body. */
+     No fixed height or overflow: hidden on html or body. 
+  */
   html {
     background-color: var(--color-surface);
     color-scheme: light;
